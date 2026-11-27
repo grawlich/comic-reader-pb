@@ -1,56 +1,39 @@
-# sv
+# Comic Reader (PocketBase)
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+A simple comic hosting website template using SvelteKit and PocketBase.
 
-## Creating a project
+## Using this template
 
-If you're seeing this, you've probably already done this step. Congrats!
+### Installation
 
-```sh
-# create a new project
-npx sv create my-app
-```
+Click the "Use this template" button in GitHub, or clone/download the source files to your PC.
 
-To recreate this project with the same configuration:
+### Development
 
-```sh
-# recreate this project
-npx sv@1.7.0 create --template minimal --no-types --add tailwindcss="plugins:typography,forms" paraglide="languageTags:en, es, fr, de, ru+demo:yes" storybook --no-install comic-reader-pb
-```
+To begin development, open a terminal to the location where you copied the template files.
 
-## Adding features
+Run `pnpm i` or `npm i` to install required dependencies.
 
-Add features to your project with `sv add`:
+To start the main app development server, run: `pnpm dev` or `npm run dev`
+
+To start the PocketBase server locally, run: `pnpm pb` or `npm run pb`
+
+You may now begin making changes in the `/src` directory, as that is where most of the work will take place.
+
+### Adding SvelteKit features
+
+Add SvelteKit features to your project with `sv add`:
 
 ```sh
 npx sv add
 ```
 
-For example, to add Tailwind CSS:
+Here's a [list](https://svelte.dev/docs/cli/sv-add#:~:text=to%20install%20dependencies.-,Official%20add%2Dons,-Official%20add%2Dons) of official SvelteKit integrations.
 
-```sh
-npx sv add tailwindcss
-```
+### Building
 
-## Developing
+To create a production version of your app, run: `pnpm build` or `npm run build`
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
+You can preview the production build with `pnpm preview` or `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
