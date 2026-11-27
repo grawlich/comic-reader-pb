@@ -12,6 +12,10 @@ A simple comic hosting website template using SvelteKit and PocketBase.
 
 Click the "Use this template" button in GitHub, or clone/download the source files to your PC.
 
+Also, you'll need a copy of [PocketBase](https://pocketbase.io/docs/#:~:text=Download%20v0.42.3%20for%20Windows%20x64).
+
+Download the `.zip` from the provided link and unzip to the root of your project. This means you need to place the *files* at the root, not the folder.
+
 ### Development
 
 To begin development, open a terminal to the location where you copied the template files.
