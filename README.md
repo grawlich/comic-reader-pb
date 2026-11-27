@@ -2,6 +2,10 @@
 
 A simple comic hosting website template using SvelteKit and PocketBase.
 
+> [!CAUTION]
+> This app is still under active development and has not reached a stable state yet.
+> Please do not use this template in production for any reason.
+
 ## Using this template
 
 ### Installation
