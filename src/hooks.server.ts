@@ -88,6 +88,7 @@ const handleThemes: Handle = async ({ event, resolve }) => {
 // Add locale to HTML
 const handleLocale: Handle = ({ event, resolve }) => {
 	const localeParam = event.url.searchParams.get("lang");
+	console.log(event.cookies.get("locale"))
 	const locale = getLanguage(localeParam || event.cookies.get("locale") || currentLocale.current || defaultLocale.current)
 	return resolve(event, {
 		transformPageChunk: ({ html }) => html.replace('%locale.lang%', locale?.code).replace('%locale.dir%', locale?.direction)

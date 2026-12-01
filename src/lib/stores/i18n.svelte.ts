@@ -28,7 +28,7 @@ export function setLocale(value: any): void {
     // Change the HTML dir(ection) attribute
     document.documentElement.dir = getLanguageDirection(value)
     // Change/set a cookie for the new value
-    document.cookie = `locale=${value} Path=/ SameSite=Strict`
+    document.cookie = `locale=${value}; Path=/; SameSite=Strict;`
   }
 }
 
