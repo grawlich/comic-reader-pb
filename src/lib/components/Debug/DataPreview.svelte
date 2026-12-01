@@ -1,6 +1,6 @@
 <script>
-  // Environment variables
-  import { NODE } from '$app/env/public';
+  // Env
+  import { NODE_ENV } from '$app/env/public';
 
   // Props
   let {
@@ -9,6 +9,6 @@
 </script>
 
 <!-- Do not display this in production -->
-{#if data && NODE != "production"}
+{#if data && NODE_ENV != "production"}
   <pre class="data-preview--text">{JSON.stringify(data, null, 2)}</pre>
 {/if}

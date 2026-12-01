@@ -11,9 +11,6 @@
 	// Icons
 	import '@phosphor-icons/web/bold'
 
-	// Components
-	import AppLayout from '#lib/components/Layout/AppLayout.svelte'
-
 	// Props
 	let {
 		children,
@@ -36,8 +33,5 @@
 	<title>{getRecordTranslation(settings, "app_name")}</title>
 </svelte:head>
 
-<!-- Base app layout -->
-<AppLayout {data}>
-	<!-- Renders page elements -->
-	{@render children()}
-</AppLayout>
+<!-- Renders page elements -->
+{@render children()}

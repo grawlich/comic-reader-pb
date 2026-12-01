@@ -16,6 +16,8 @@
 <style>
   .app--main {
     width: 100%;
+    height: 100%;
     grid-area: main;
+    overflow: hidden;
   }
 </style>

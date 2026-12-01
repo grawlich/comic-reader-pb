@@ -1,10 +1,22 @@
-<script>
+<script lang="ts">
   // Components
   import Button from "./Button.svelte";
 
+  // Types
+  type InputProps = {
+    type?: string,
+    label?: string,
+    className?: string,
+    tooltip?: string,
+    show?: boolean,
+    value?: any,
+    name?: string,
+    id?: string,
+  }
+
   // Props
   let {
-    type,
+    type = "text",
     label,
     class: className,
     tooltip,
@@ -35,23 +47,39 @@
 
   <!-- Input -->
   {#if type === "checkbox"}
-    <input {type} id={id ?? name} {name} bind:checked={value} class="input--input {className}" {...restProps}>
+    <input type="checkbox" id={id ?? name} {name} bind:checked={value} class="input--input {className}" {...restProps}>
   {:else if type === "password"}
     <div class="input--input-group">
-      <input type={show ? type : "text"} bind:value class="input--input {className}" {...restProps}>
+      <input type={show ? "text" : "password"} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}>
       <!-- Toggle button -->
       <Button onclick={()=>{show = !show}}>
         {show ? "Hide" : "Show"}
       </Button>
     </div>
+  {:else if type === "textarea"}
+    <textarea {type} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}></textarea>
   {:else}
-    <input {type} bind:value class="input--input {className}" {...restProps}>
+    <input {type} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}>
   {/if}
 </div>
 
 <style>
-  .input--input-group {
+  .input--container {
+    max-width: var(--container-xs);
     display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1);
+  }
+
+  .input--input {
+    width: 100%;
+  }
+  :global(.input--container:has([data-visible="false"])) {
+    display: none;
+  }
+
+  .input--input-group {
+    display: inline-flex;
     align-items: center;
   }
 </style>

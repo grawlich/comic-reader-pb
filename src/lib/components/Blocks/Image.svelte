@@ -1,7 +1,7 @@
 <script>
   // Props
   let {
-    aspect,
+    aspect = "1",
     class: className,
     imageClasses,
     ...restProps
@@ -21,8 +21,9 @@
   :where(.image--container) {
     --aspect: 1;
 
-    width: 100%;
+    width: auto;
     aspect-ratio: var(--aspect);
+    overflow: hidden;
   }
 
   :where(.image--image) {

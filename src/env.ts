@@ -3,7 +3,7 @@ import { defineEnvVars } from '@sveltejs/kit/env';
 
 // Variables
 export const variables = defineEnvVars({
-	NODE: { public: true },
+	NODE_ENV: { public: true },
   ORIGIN: {
     public: true,
     schema: (input) => input ?? ''

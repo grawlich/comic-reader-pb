@@ -24,6 +24,7 @@
     border-bottom-width: 1px;
   }
   [data-layout="sidebar"] {
+    min-width: var(--container-3xs);
     border-right-width: 1px;
   }
 </style>

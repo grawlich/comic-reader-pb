@@ -4,7 +4,7 @@
 	import { goto } from "$app/navigation";
 
 	// Utils
-	import { currentLocale, defaultLocale, getAppLocaleCodes, getAppTranslation, setDefaultLocale, setLocale, setMessages } from "#lib/stores/i18n.svelte.ts"
+	import { currentLocale, defaultLocale, getAppTranslation, setDefaultLocale, setLocale } from "#lib/stores/i18n.svelte.ts"
 	import { getAllLanguagesNative } from "#lib/utils/i18n.ts"
 
 	// Props
@@ -20,9 +20,6 @@
 
 	// Page params
 	let langParam = $derived(page?.url?.searchParams?.get("lang"))
-
-	// Get locale codes
-	const localeCodes: Array<string> = $derived(getAppLocaleCodes(locales))
 
 	// Sync default locale
 	$effect(()=>{
@@ -57,7 +54,7 @@
 		class="input locale--input"
 	>
 		<!-- Select options -->
-		{#each getAllLanguagesNative(localeCodes) as locale}
+		{#each getAllLanguagesNative(locales) as locale}
 			<option value={locale?.code}>
 				{locale?.name}
 			</option>

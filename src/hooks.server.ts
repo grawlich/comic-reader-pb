@@ -1,4 +1,5 @@
 // SvelteKit utils
+import { redirect } from '@sveltejs/kit';
 import { sequence, type Handle } from '@sveltejs/kit/hooks';
 
 // Utils
@@ -6,19 +7,27 @@ import { getLanguage } from '#lib/utils/i18n.ts';
 import { currentLocale, defaultLocale } from '#lib/stores/i18n.svelte.ts';
 
 // Environment variables
-import { API_URL } from '$app/env/public';
+import { API_URL, NODE_ENV } from '$app/env/public';
 
 // Database connection
-import { mapResponse } from '#lib/utils/pb.ts';
 import PocketBase from 'pocketbase';
+import { mapResponse, serializeNonPOJOs } from '#lib/utils/pb.ts';
 
 // Main request handler
 const handleRequest: Handle = async ({ event, resolve }) => {
 	// New PocketBase connection
-	const db = new PocketBase(API_URL);
-	
-	// Assign connection globally (per request)
-	event.locals.db = db;
+	event.locals.db = new PocketBase(API_URL);
+
+	// Check for existing auth session
+	event.locals.db.authStore.loadFromCookie(event.request.headers.get('cookie') || '');
+
+	if (event.locals.db.authStore.isValid) {
+		await event.locals.db.collection('_superusers').authRefresh();
+		event.locals.user = serializeNonPOJOs(event.locals.db.authStore.model);
+	} else {
+		event.locals.db.authStore.clear();
+		event.locals.user = undefined;
+	}
 
 	// Get global settings
 	try {
@@ -36,7 +45,9 @@ const handleRequest: Handle = async ({ event, resolve }) => {
 	try {
 		const response = await event.locals.db.collection("locales").getFullList();
 
-		const locales = response;
+		const locales = response.map((item) => {
+			return item?.code
+		})
 		event.locals.locales = locales;
 	} catch (error) {
 		console.error(error);
@@ -52,7 +63,19 @@ const handleRequest: Handle = async ({ event, resolve }) => {
 		console.error(error);
 	}
 
-	return resolve(event);
+	if (!event.locals.db.authStore.isValid && event.url.pathname.includes("/admin") && event.url.pathname != "/admin") {
+		throw redirect(303, "/");
+	}
+
+	const response = await resolve(event);
+
+	response.headers.set('set-cookie', event.locals.db.authStore.exportToCookie({
+    httpOnly: true,
+    secure: NODE_ENV === "production",
+    sameSite: 'lax',
+  }));
+
+	return response;
 };
 
 // Add theme to HTML
@@ -65,7 +88,6 @@ const handleThemes: Handle = async ({ event, resolve }) => {
 // Add locale to HTML
 const handleLocale: Handle = ({ event, resolve }) => {
 	const localeParam = event.url.searchParams.get("lang");
-	console.log(localeParam)
 	const locale = getLanguage(localeParam || event.cookies.get("locale") || currentLocale.current || defaultLocale.current)
 	return resolve(event, {
 		transformPageChunk: ({ html }) => html.replace('%locale.lang%', locale?.code).replace('%locale.dir%', locale?.direction)

@@ -1,51 +1,62 @@
-<script lang="ts">
+<script>
   // Utils
   import { getFileURL } from '#lib/utils/pb.js'
   import { currentLocale, defaultLocale, getAppTranslation, getRecordTranslation } from '#lib/stores/i18n.svelte.js'
   import { getRelativeDate } from '#lib/utils/i18n.js';
 
-  // Props
-  import Image from '#lib/components/Blocks/Image.svelte';
+  // Components
+  import Image from '../Blocks/Image.svelte';
+  import TagList from './TagList.svelte';
 
   // Props
   let {
-    data
-  } = $props()
-
-  // Destructured data
-  let {
-    posts
-  } = $derived(data)
+    label,
+    data,
+    columns = 1,
+    aspect = "4/5",
+    size = "md",
+    collection
+  } = $props();
 </script>
 
 <!-- Posts container -->
-<div class="posts--container">
+<div class="posts--container" data-size={size}>
   <!-- Posts container heading -->
-  <h4 class="posts--heading">{getAppTranslation("posts_heading")}</h4>
+  <h6 class="posts--heading">{label}</h6>
   
   <!-- Post list -->
-  <div class="post--list">
-    {#each posts as item}
+  <div class="post--list" style="--cols: {columns}">
+    {#each [...data] as item}
       <!-- Post link -->
       <a href={item?.slug} class="post--list-item">
         <!-- Post cover -->
-        <Image
-          src={getFileURL("comics", item?.id, item?.cover)}
-          alt="{getRecordTranslation(item, "title")} cover"
-          class="post--cover"
-        />
+        {#if item?.cover}
+          <Image
+            src={getFileURL(collection, item?.id, item?.cover)}
+            alt="{getRecordTranslation(item, "title")} cover"
+            class="post--cover"
+            {aspect}
+          />
+        {:else}
+          <div></div>
+        {/if}
 
         <!-- Post info -->
         <div class="post--info-container">
           <p class="post--type line-clamp-2 md:truncate" title={getRecordTranslation(item?.type, "title")}>{getRecordTranslation(item?.type, "title")}</p>
-          <h6 class="post--heading line-clamp-2 md:truncate" title={getRecordTranslation(item, "title")}>{getRecordTranslation(item, "title")}</h6>
+          <p class="post--heading line-clamp-2 md:truncate" title={getRecordTranslation(item, "title") ?? getRecordTranslation(item, "name")}>{getRecordTranslation(item, "title_abbr") ?? getRecordTranslation(item, "name") ?? getRecordTranslation(item, "title")}</p>
           <p class="post--brief line-clamp-2 md:truncate" title={getRecordTranslation(item, "brief")}>{getRecordTranslation(item, "brief")}</p>
+          {#if item?.genres && item?.genres?.length > 0}
+            <TagList tags={item?.genres} label="title" title="brief" color="sky" />
+          {/if}
         </div>
 
         <!-- Post date -->
+        {#if item?.date_published}
         <div class="post--date">
           <i class="ph-bold ph-calendar-blank" title={getAppTranslation("date_published") + ": " + getRelativeDate(item?.date_published, currentLocale?.current || defaultLocale?.current)}></i>
         </div>
+        {/if}
       </a>
     {/each}
   </div>
@@ -58,6 +69,7 @@
     margin-inline: auto;
     display: flex;
     flex-direction: column;
+    overflow-y: auto;
   }
   
   .posts--heading {
@@ -66,21 +78,21 @@
   }
 
   .post--list {
-    padding: calc(var(--spacing) * 2);
+    --cols: 1;
+
+    padding: calc(var(--spacing) * 1);
     display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
-    gap: calc(var(--spacing) * 2);
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: calc(var(--spacing) * 1);
     border-width: 1px;
-    border-radius: var(--radius-xl);
   }
   
   .post--list-item {
     width: 100%;
     background: light-dark(var(--color-neutral-100), var(--color-neutral-900));
     display: grid;
-    grid-template-columns: max-content 1fr min-content;
+    grid-template-columns: max-content auto min-content;
     overflow: hidden;
-    border-radius: var(--radius-md);
     border-width: 1px;
   }
   .post--list-item:hover {
@@ -89,8 +101,7 @@
   }
   
   :global(.post--cover) {
-    width: 6rem;
-    aspect-ratio: 4/5;
+    min-width: 5rem;
   }
   
   .post--info-container {
@@ -108,6 +119,10 @@
     line-height: var(--leading-tight);
   }
 
+  .post--heading {
+    font-weight: var(--font-weight-semibold);
+  }
+
   .post--brief {
     color: light-dark(var(--color-neutral-700), var(--color-neutral-300));
     font-size: var(--text-sm);
@@ -116,7 +131,7 @@
   
   .post--date {
     padding: calc(var(--spacing) * 2);
-    color: var(--color-neutral-500);
+    color: light-dark(var(--color-neutral-700), var(--color-neutral-300));
     font-size: var(--text-xl);
     display: flex;
     align-items: center;
@@ -126,6 +141,33 @@
   @media (width >= 48rem) {
     :global(.post--cover) {
       width: 4rem;
+    }
+  }
+
+  [data-size="xs"] {
+    &.posts--container {
+      font-size: var(--text-xs);
+    }
+
+    .post--brief {
+      font-size: var(--text-xs);
+    }
+    
+    .post--date {
+      font-size: var(--text-md);
+    }
+  }
+  [data-size="sm"] {
+    &.posts--container {
+      font-size: var(--text-sm);
+    }
+
+    .post--brief {
+      font-size: var(--text-xs);
+    }
+    
+    .post--date {
+      font-size: var(--text-lg);
     }
   }
 </style>

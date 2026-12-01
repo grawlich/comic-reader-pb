@@ -9,34 +9,35 @@
   let {
     data,
     children,
-    layout = "sidebar"
+    layout = "default"
   } = $props();
 </script>
 
 <!-- App wrapper -->
 <div class="app--container" data-layout={layout}>
   <!-- App header -->
-  <AppHeader {data}>
+  <AppHeader {data} {layout}>
     <!-- Provides translations -->
     <LocaleSetter {data} />
   </AppHeader>
 
   <!-- App main -->
-  <AppMain {data}>
+  <AppMain {data} {layout}>
     <!-- Renders nested elements -->
     {@render children?.()}
   </AppMain>
 
   <!-- App footer -->
-  <AppFooter {data}>
+  <AppFooter {data} {layout}>
     Hewwo
   </AppFooter>
 </div>
 
 <style>
   .app--container {
+    background: light-dark(var(--color-neutral-50), var(--color-neutral-950));
     width: 100%;
-    max-width: 1540px;
+    max-width: 1280px;
     height: 100%;
     margin-inline: auto;
     display: grid;
