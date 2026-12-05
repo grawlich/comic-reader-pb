@@ -1,22 +1,17 @@
 <script lang="ts">
   // SvelteKit utils
-  import { enhance, type ActionResult } from '$app/forms'
   import { refreshAll } from '$app/navigation';
 
   // Utils
   import { currentLocale } from '#lib/stores/i18n.svelte.ts'
-  import { getLanguage } from '#lib/utils/i18n.ts'
   import { stringifyTranslations } from '#lib/utils/pb.js'
 
   // Components
   import Logout from '#lib/components/Auth/Logout.svelte'
+  import Form from '#lib/components/Forms/Form.svelte';
   import Input from '#lib/components/Inputs/Input.svelte'
   import Button from '#lib/components/Inputs/Button.svelte'
-
-  // Props
-  let {
-    data
-  } = $props()
+  import InputTranslation from '#lib/components/I18n/InputTranslation.svelte';
 
   // Form state
   let activeLanguage = $state(currentLocale?.current)
@@ -44,41 +39,25 @@
 <!-- Logout button -->
 <Logout />
 
-<!-- Active translation -->
-<label>
-  <!-- Label -->
-  <span>Translation</span>
-
-  <!-- Select -->
-  <select bind:value={activeLanguage}>
-    <!-- Options -->
-    {#each data?.locales as item}
-      <option value={item}>{getLanguage(item, currentLocale?.current)?.name}</option>
-    {/each}
-  </select>
-</label>
-
 <!-- Temp form genres -->
-<form action="?/create" method="POST" use:enhance={handleSubmit}>
-  {#each data?.locales as item}
-    <!-- Title -->
-    <Input type="text" name="title-{item}" data-visible={activeLanguage === item} label="Title ({getLanguage(item, currentLocale?.current)?.name})" bind:value={title[item]} />
-    
-    <!-- Title (abbreviated) -->
-    <Input type="text" name="title-abbr-{item}" data-visible={activeLanguage === item} label="Title Short ({getLanguage(item, currentLocale?.current)?.name})" bind:value={title_abbr[item]} />
-  {/each}
+<Form action="?/create" method="POST" handler={handleSubmit} translations bind:activeLanguage>
+  <!-- Title -->
+  <InputTranslation type="text" name="title" {activeLanguage} label="Title" bind:value={title} />
+  
+  <!-- Title (abbreviated) -->
+  <InputTranslation type="text" name="title-abbr" {activeLanguage} label="Title Short" bind:value={title_abbr} />
 
-  <!-- Slug -->
+  <!-- Slug --> 
   <Input type="text" name="slug" label="Slug" bind:value={slug} />
 
-  {#each data?.locales as item}
-    <!-- Short (brief) description -->
-    <Input type="text" name="brief-{item}" data-visible={activeLanguage === item} label="Brief ({getLanguage(item, currentLocale?.current)?.name})" bind:value={brief[item]} />
-    
-    <!-- Description (Full) -->
-    <Input type="textarea" name="description-{item}" data-visible={activeLanguage === item} label="Description ({getLanguage(item, currentLocale?.current)?.name})" bind:value={description[item]} />
-  {/each}
+  <!-- Short (brief) description -->
+  <InputTranslation type="text" name="brief" {activeLanguage} label="Brief" bind:value={brief} />
+  
+  <!-- Description (Full) -->
+  <InputTranslation type="textarea" name="description" {activeLanguage} label="Description" bind:value={description} />
 
-  <!-- Submit -->
-  <Button type="submit">Submit</Button>
-</form>
+  {#snippet controls()}
+    <!-- Submit -->
+    <Button type="submit">Submit</Button>
+  {/snippet}
+</Form>

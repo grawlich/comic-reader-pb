@@ -35,7 +35,7 @@
 
 <style>
   .app--container {
-    background: light-dark(var(--color-neutral-50), var(--color-neutral-950));
+    background: light-dark(var(--color-surface-50), var(--color-surface-950));
     width: 100%;
     max-width: 1280px;
     height: 100%;

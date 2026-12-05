@@ -9,23 +9,25 @@
   } = $props();
 </script>
 
+<!-- Link -->
 {#if href}
   <a {href} {...restProps} class="button {className}">
     {@render children?.()}
   </a>
+
+<!-- Button -->
 {:else}
   <button {type} {...restProps} class="button {className}">
     {@render children?.()}
   </button>
 {/if}
 
-
 <style>
-  :global(.button) {
+  :global(:where(.button)) {
     width: fit-content;
     border-width: 1px;
-    padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
-    line-height: 1;
+    padding: calc(var(--spacing) * 1) calc(var(--spacing) * 3);
+    line-height: var(--leading-tight);
     display: inline-flex;
     align-items: center;
     justify-content: center;

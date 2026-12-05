@@ -18,6 +18,8 @@
   let {
     type = "text",
     label,
+    labelAfter,
+    labelBefore,
     class: className,
     tooltip,
     show = $bindable(false),
@@ -37,48 +39,62 @@
 </script>
 
 <!-- Container -->
-<div class="input--container">
+<div class="input__container">
   <!-- Label -->
   {#if label}
-    <label for={id ?? name} class="input--label" title={tooltip}>
+    <label for={id ?? name} class="input__label" title={tooltip}>
+      <span class="input__label__before">
+        {labelBefore}
+      </span>
       {label}
+      <span class="input__label__after">
+        {labelAfter}
+      </span>
     </label>
   {/if}
 
   <!-- Input -->
   {#if type === "checkbox"}
-    <input type="checkbox" id={id ?? name} {name} bind:checked={value} class="input--input {className}" {...restProps}>
+    <input type="checkbox" id={id ?? name} {name} bind:checked={value} class="input__input {className}" {...restProps}>
   {:else if type === "password"}
-    <div class="input--input-group">
-      <input type={show ? "text" : "password"} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}>
+    <div class="input__input-group">
+      <input type={show ? "text" : "password"} id={id ?? name} {name} bind:value class="input__input {className}" {...restProps}>
       <!-- Toggle button -->
       <Button onclick={()=>{show = !show}}>
         {show ? "Hide" : "Show"}
       </Button>
     </div>
   {:else if type === "textarea"}
-    <textarea {type} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}></textarea>
+    <textarea {type} id={id ?? name} {name} bind:value class="input__input {className}" {...restProps}></textarea>
   {:else}
-    <input {type} id={id ?? name} {name} bind:value class="input--input {className}" {...restProps}>
+    <input {type} id={id ?? name} {name} bind:value class="input__input {className}" {...restProps}>
   {/if}
 </div>
 
 <style>
-  .input--container {
+  .input__container {
     max-width: var(--container-xs);
     display: flex;
     flex-direction: column;
     gap: calc(var(--spacing) * 1);
   }
 
-  .input--input {
+  .input__label {
+    font-size: var(--text-sm);
+  }
+  .input__label__after {
+    color: var(--color-surface-500);
+    font-size: var(--text-xs);
+  }
+
+  .input__input {
     width: 100%;
   }
-  :global(.input--container:has([data-visible="false"])) {
+  :global(.input__container:has([data-visible="false"])) {
     display: none;
   }
 
-  .input--input-group {
+  .input__input-group {
     display: inline-flex;
     align-items: center;
   }

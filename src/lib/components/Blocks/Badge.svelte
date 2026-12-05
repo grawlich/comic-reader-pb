@@ -1,4 +1,6 @@
 <script>
+    import Button from "../Inputs/Button.svelte";
+
 	// Props
 	let {
 		label,
@@ -12,31 +14,38 @@
 
 <!-- Badge -->
 {#if label || children}
-<p
+<Button
 	class="badge {className}"
 	style="
-		background: light-dark(var(--color-{color}-700), var(--color-{color}-300));
-    color: light-dark(var(--color-{color}-50), var(--color-{color}-950));
+		background: light-dark(var(--color-{color}-300), var(--color-{color}-700));
+    color: light-dark(var(--color-{color}-950), var(--color-{color}-50));
+		border-color: light-dark(var(--color-{color}-200), var(--color-{color}-800));
 	"
 	{title}
 	{...restProps}
 >
+	<!-- Label -->
 	{label}
+
+	<!-- Renders nested elements -->
 	{@render children?.()}
-</p>
+</Button>
 {/if}
 
 <style>
-	:global(.badge) {
-    background: light-dark(var(--color-neutral-700), var(--color-neutral-300));
-    color: light-dark(var(--color-neutral-50), var(--color-neutral-950));
-    width: fit-content;
-    max-width: 16rem;
-    padding: 0 calc(var(--spacing) * 1);
-    font-size: var(--text-xs);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: calc(var(--spacing) * 1);
-  }
+	:global {
+		.badge {
+			background: light-dark(var(--color-surface-300), var(--color-surface-700));
+			color: light-dark(var(--color-surface-950), var(--color-surface-50));
+			border-color: light-dark(var(--color-surface-300), var(--color-surface-700));
+			width: fit-content;
+			max-width: 16rem;
+			padding: 0 calc(var(--spacing) * 1);
+			font-size: 0.675rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: calc(var(--spacing) * 1);
+		}
+	}
 </style>

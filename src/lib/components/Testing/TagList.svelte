@@ -18,7 +18,7 @@
 {#if tags && tags?.length > 0}
   <div class="tag-list--container">
     {#each tags as item}
-      <Badge color={item?.color || color || "neutral"} label={getRecordTranslation(item, label || "title")} title={getRecordTranslation(item, title || "title")} />
+      <Badge color={item?.color || color || "surface"} label={getRecordTranslation(item, label || "title")} title={getRecordTranslation(item, title || "title")} />
     {/each}
   </div>
 {/if}

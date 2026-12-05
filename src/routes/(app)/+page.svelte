@@ -23,10 +23,11 @@
 </script>
 
 <div class="post-preview--container">
-  <!-- <Hero
+  <Hero
+    {data}
     heading="Hello!"
     subtitle="Dingos!"
-  /> -->
+  />
 
   <!-- Comics series container -->
   <PostList data={genres} label="Genres" collection="genres" columns={3} size="xs" />
@@ -44,14 +45,13 @@
   <PostList data={comics} label="Comics" collection="comics" aspect="1" />
 
   <!-- Comics Types -->
-  <PostList data={comics_types} label="Comics Types" collection="comics_types" />
+  <PostList data={comics_types} label="Comics Types" collection="comics_types" columns={3} size="xs" />
 
   <!-- Comics Tags -->
   <Section wrapperWidth="var(--container-xl)">
     <h6>Tags</h6>
     <TagList tags={comics_tags || []} label="title" title="brief" />
   </Section>
-  
 </div>
 
 <style>

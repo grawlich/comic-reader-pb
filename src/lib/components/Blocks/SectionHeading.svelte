@@ -4,7 +4,7 @@
 		heading,
 		subtitle,
 		children,
-		color = "neutral",
+		color = "surface",
 		...restProps
 	} = $props();
 </script>

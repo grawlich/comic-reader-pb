@@ -1,33 +1,81 @@
 <script>
-
+  // SvelteKit utils
   import { enhance } from "$app/forms";
 
+  // Components
+  import FormTranslation from "../I18n/FormTranslation.svelte";
+
+  // Props
   let {
-    onSubmit = () => {},
+    handler = () => {},
     element = $bindable(),
+    action,
+    method,
     class: className,
+    translations,
+    activeLanguage = $bindable(),
     children,
     controls,
     ...restProps
   } = $props();
-
 </script>
 
+<!-- Form element -->
 <form
-  use:enhance={onSubmit}
+  class="form__form"
+  use:enhance={handler}
   bind:this={element}
-  class="relative w-full h-full grid grid-rows-[auto_min-content] overflow-y-auto"
+  {action}
+  {method}
   {...restProps}
 >
-
-  <div class="w-full max-w-5xl p-4 border border-surface-200-800 space-y-4 card rounded-xl {className}">
-    {@render children?.()}
-  </div>
-
-  {#if controls}
-  <div class="bg-inherit md:items-center md:justify-between pt-2 sm:pt-4 gap-2 xl:gap-4 grid grid-rows-[auto_auto] md:flex md:flex-row-reverse">
-    {@render controls?.()}
+  <!-- Form header -->
+  {#if translations}
+  <div class="form__header">
+    <!-- Translations -->
+    <FormTranslation bind:value={activeLanguage} />
   </div>
   {/if}
 
+  <!-- Form main contents -->
+  <div class="form__main {className}">
+    {@render children?.()}
+  </div>
+
+  <!-- Form footer -->
+  {#if controls}
+  <div class="form__footer">
+    {@render controls?.()}
+  </div>
+  {/if}
 </form>
+
+<style>
+  .form__form {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-rows: min-content auto min-content;
+    overflow-y: auto;
+  }
+
+  .form__header,
+  .form__footer {
+    background: inherit;
+    padding: calc(var(--spacing) * 2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-block-width: 1px;
+  }
+  
+  .form__main {
+    width: 100%;
+    max-width: var(--container-3xl);
+    padding: calc(var(--spacing) * 4);
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 4);
+  }
+</style>

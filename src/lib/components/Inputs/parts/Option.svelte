@@ -21,6 +21,6 @@
     padding: calc(var(--spacing) * 1) calc(var(--spacing) * 2);
   }
   .option:hover {
-    background: var(--color-neutral-900);
+    background: var(--color-surface-900);
   }
 </style>

@@ -2,7 +2,7 @@ import { currentLocale } from '#lib/stores/i18n.svelte.js';
 import { getFullList } from '#lib/utils/pb.js';
 
 export const load = async (event) => {
-  const genres = await getFullList(event, "genres", "-title." + currentLocale?.current)
+  const genres = await getFullList(event, "genres", "-title_abbr." + currentLocale?.current + ",-title." + currentLocale?.current)
 
   return { genres }
 }

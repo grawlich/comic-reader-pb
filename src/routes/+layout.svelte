@@ -1,6 +1,6 @@
 <script lang="ts">
 	// Utils
-	import { getRecordTranslation, setMessages } from '#lib/stores/i18n.svelte.js';
+	import { getRecordTranslation, setAppLocales, setAppTranslations } from '#lib/stores/i18n.svelte.js'
 
 	// Assets
 	import favicon from '#lib/assets/favicon.svg'
@@ -17,14 +17,20 @@
 		data
 	} = $props()
 
+	// Destructured server data
 	let {
+		locales,
 		app_messages,
 		settings
 	} = $derived(data)
 
-	// Set app messages globally
+	// Set app locales globally
 	// svelte-ignore state_referenced_locally
-	setMessages(app_messages)
+	setAppLocales(locales)
+
+	// Set app translations globally
+	// svelte-ignore state_referenced_locally
+	setAppTranslations(app_messages)
 </script>
 
 <!-- Added to HTML <head> -->

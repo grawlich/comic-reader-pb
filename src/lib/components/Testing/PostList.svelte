@@ -47,7 +47,7 @@
           <p class="post--heading line-clamp-2 md:truncate" title={getRecordTranslation(item, "title") ?? getRecordTranslation(item, "name")}>{getRecordTranslation(item, "title_abbr") ?? getRecordTranslation(item, "name") ?? getRecordTranslation(item, "title")}</p>
           <p class="post--brief line-clamp-2 md:truncate" title={getRecordTranslation(item, "brief")}>{getRecordTranslation(item, "brief")}</p>
           {#if item?.genres && item?.genres?.length > 0}
-            <TagList tags={item?.genres} label="title" title="brief" color="sky" />
+            <TagList tags={item?.genres} label="title" title="brief" color="primary" />
           {/if}
         </div>
 
@@ -89,7 +89,7 @@
   
   .post--list-item {
     width: 100%;
-    background: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+    background: light-dark(var(--color-surface-100), var(--color-surface-900));
     display: grid;
     grid-template-columns: max-content auto min-content;
     overflow: hidden;
@@ -124,14 +124,14 @@
   }
 
   .post--brief {
-    color: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    color: light-dark(var(--color-surface-700), var(--color-surface-300));
     font-size: var(--text-sm);
     line-height: var(--leading-tight);
   }
   
   .post--date {
     padding: calc(var(--spacing) * 2);
-    color: light-dark(var(--color-neutral-700), var(--color-neutral-300));
+    color: light-dark(var(--color-surface-700), var(--color-surface-300));
     font-size: var(--text-xl);
     display: flex;
     align-items: center;

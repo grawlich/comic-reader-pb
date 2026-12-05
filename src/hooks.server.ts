@@ -4,7 +4,7 @@ import { sequence, type Handle } from '@sveltejs/kit/hooks';
 
 // Utils
 import { getLanguage } from '#lib/utils/i18n.ts';
-import { currentLocale, defaultLocale } from '#lib/stores/i18n.svelte.ts';
+import { currentLocale, defaultLocale, getAppLocales } from '#lib/stores/i18n.svelte.ts';
 
 // Environment variables
 import { API_URL, NODE_ENV } from '$app/env/public';
@@ -81,7 +81,7 @@ const handleRequest: Handle = async ({ event, resolve }) => {
 // Add theme to HTML
 const handleThemes: Handle = async ({ event, resolve }) => {
 	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace("%data.theme%", "comix-cleric")
+		transformPageChunk: ({ html }) => html.replace("%data.theme%", "cartoonist")
 	})
 }
 
@@ -89,7 +89,7 @@ const handleThemes: Handle = async ({ event, resolve }) => {
 const handleLocale: Handle = ({ event, resolve }) => {
 	const localeParam = event.url.searchParams.get("lang");
 	console.log(event.cookies.get("locale"))
-	const locale = getLanguage(localeParam || event.cookies.get("locale") || currentLocale.current || defaultLocale.current)
+	const locale = getLanguage(localeParam || event.cookies.get("locale") || "en")
 	return resolve(event, {
 		transformPageChunk: ({ html }) => html.replace('%locale.lang%', locale?.code).replace('%locale.dir%', locale?.direction)
 	})

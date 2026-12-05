@@ -38,7 +38,7 @@
 </section>
 
 <style>
-	.section--container {
+	:where(.section--container) {
 		width: 100%;
 		margin: 0 auto;
 		padding: calc(var(--spacing) * 4);
@@ -51,7 +51,7 @@
 		}
 	}
 
-	.section--wrapper {
+	:where(.section--wrapper) {
 		width: 100%;
 		max-width: 100%;
 		margin: 0 auto;
